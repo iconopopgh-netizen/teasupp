@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Кабинет оператора{% endblock %}
+{% block content %}
+<h2>Кабинет оператора</h2>
+<p>Здравствуйте! Ваш код: <strong>{{ session.code }}</strong>, роль: <strong>{{ session.role }}</strong>.</p>
+<ul>
+    <li><a href="{{ url_for('operator_dashboard') }}">Дашборд с метриками</a></li>
+    <li><a href="{{ url_for('operator_users') }}">Управление whitelist (пользователи)</a></li>
+    <li><a href="{{ url_for('operator_sessions') }}">Создание сессий</a></li>
+    <li><a href="{{ url_for('operator_export') }}">Выгрузка CSV</a></li>
+</ul>
+{% endblock %}

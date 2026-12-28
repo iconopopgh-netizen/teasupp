@@ -1,0 +1,42 @@
+/* Минимальные доп. стили */
+
+body {
+    padding-bottom: 40px;
+}
+
+/* Пункты навигации — синий шрифт в светлой теме */
+.nav-pills .nav-link {
+    color: #0d6efd;
+}
+
+.nav-pills .nav-link:hover {
+    color: #0a58ca;
+    background-color: rgba(13, 110, 253, 0.08);
+}
+
+/* Активная вкладка */
+.nav-pills .nav-link.active {
+    color: #fff;
+    background-color: #0d6efd;
+}
+
+/* В тёмной теме — светло-синий, чтобы читалось на тёмном фоне */
+[data-bs-theme="dark"] .nav-pills .nav-link {
+    color: #6ea8fe;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link:hover {
+    color: #9ec5fe;
+    background-color: rgba(110, 168, 254, 0.12);
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link.active {
+    color: #fff;
+    background-color: #0d6efd;
+}
+
+/* Карточки и таблицы в тёмной теме — Bootstrap 5.3 сам подстраивает,
+   но чуть смягчим фон страницы */
+[data-bs-theme="dark"] body {
+    background-color: #121212;
+}

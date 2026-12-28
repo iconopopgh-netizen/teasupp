@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Сессии{% endblock %}
+{% block content %}
+<h2>Сессии</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>Создать сессию</h5>
+        <form method="post" class="row g-2">
+            <div class="col-md-3">
+                <select class="form-select" name="type" required>
+                    {% for t in types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-5"><input class="form-control" name="title" placeholder="Название" required></div>
+            <div class="col-md-4"><input class="form-control" type="datetime-local" name="scheduled_at" required></div>
+            <div class="col-md-3"><input class="form-control" type="number" name="duration_min" value="60" min="15"></div>
+            <div class="col-md-3"><input class="form-control" type="number" name="max_participants" placeholder="Лимит (опц.)" min="1"></div>
+            <div class="col-md-6"><input class="form-control" name="description" placeholder="Описание (опц.)"></div>
+            <div class="col-12"><button class="btn btn-primary" type="submit">Создать</button></div>
+        </form>
+    </div>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>#</th><th>Дата</th><th>Тип</th><th>Название</th><th>Длит.</th><th>Лимит</th></tr></thead>
+    <tbody>
+    {% for s in sessions %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.scheduled_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ s.type }}</td>
+            <td>{{ s.title }}</td>
+            <td>{{ s.duration_min }}</td>
+            <td>{{ s.max_participants or '—' }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

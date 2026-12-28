@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Обратная связь{% endblock %}
+{% block content %}
+<h2>Обратная связь по сессии «{{ s.title }}»</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Сессия была полезна?</label>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="useful" value="yes" required>
+            <label class="form-check-label">Да</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="useful" value="no">
+            <label class="form-check-label">Нет</label>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Что вы взяли из сессии?</label>
+        <select class="form-select" name="took" required>
+            <option value="yes">Применил(а) полностью</option>
+            <option value="partly">Частично</option>
+            <option value="no">Ничего</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}

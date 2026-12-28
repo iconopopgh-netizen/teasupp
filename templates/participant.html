@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Кабинет участника{% endblock %}
+{% block content %}
+<h2>Кабинет участника</h2>
+<p>Здравствуйте! Ваш код: <strong>{{ session.code }}</strong>, роль: <strong>{{ session.role }}</strong>.</p>
+<p>Здесь вы можете:</p>
+<ul>
+    <li><a href="{{ url_for('participant_request') }}">подать запрос</a> на сопровождение;</li>
+    <li><a href="{{ url_for('participant_requests') }}">посмотреть историю</a> своих запросов;</li>
+    <li><a href="{{ url_for('participant_calendar') }}">записаться на сессию</a>.</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Подать запрос{% endblock %}
+{% block content %}
+<h2>Подать запрос</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label" for="tag">Тема запроса</label>
+        <select class="form-select" id="tag" name="tag" required>
+            <option value="">— выберите —</option>
+            {% for t in tags %}
+                <option value="{{ t }}">{{ t }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="text">Описание ситуации</label>
+        <textarea class="form-control" id="text" name="text" rows="5" required
+                  placeholder="Опишите ситуацию без персональных данных (ФИО, контакты, данные детей)"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+</form>
+{% endblock %}

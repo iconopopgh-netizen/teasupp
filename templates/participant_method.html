@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ m.title }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('participant_methods') }}" class="btn btn-sm btn-outline-secondary mb-3">← К списку</a>
+<h2>{{ m.title }}</h2>
+<p><strong>Тема:</strong> {{ m.tag }}</p>
+<p><strong>Тип:</strong> {{ m.method_type or '—' }}</p>
+<p><strong>Аудитория:</strong> {{ m.target_audience or '—' }}</p>
+<p><strong>Источник:</strong> {{ m.source or '—' }}</p>
+{% if m.description %}
+    <h5>Описание</h5>
+    <p>{{ m.description }}</p>
+{% endif %}
+{% if m.link %}
+    <p><a href="{{ m.link }}" target="_blank" rel="noopener">Внешняя ссылка</a></p>
+{% endif %}
+<div class="alert alert-secondary mt-4 small">
+    Материал носит справочный характер. Применение — на усмотрение специалиста.
+</div>
+{% endblock %}

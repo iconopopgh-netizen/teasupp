@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Добавить методику{% endblock %}
+{% block content %}
+<h2>Добавить методику</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input class="form-control" name="title" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Тема</label>
+        <select class="form-select" name="tag" required>
+            <option value="">— выберите —</option>
+            {% for t in tags %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Тип</label>
+        <select class="form-select" name="method_type">
+            <option value="">— не указан —</option>
+            {% for mt in method_types %}<option value="{{ mt }}">{{ mt }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Описание</label>
+        <textarea class="form-control" name="description" rows="4"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Целевая аудитория</label>
+        <input class="form-control" name="target_audience" placeholder="педагоги / родители / обучающиеся / администрация">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Источник / автор</label>
+        <input class="form-control" name="source">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ссылка (опционально)</label>
+        <input class="form-control" name="link" type="url">
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('leader_methods') }}" class="btn btn-outline-secondary">Отмена</a>
+</form>
+{% endblock %}

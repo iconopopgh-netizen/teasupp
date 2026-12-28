@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h2>Whitelist пользователей</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>Добавить код</h5>
+        <form method="post" class="row g-2">
+            <div class="col-md-3"><input class="form-control" name="code" placeholder="P-02" required></div>
+            <div class="col-md-3">
+                <select class="form-select" name="role" required>
+                    {% for r in roles %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4"><input class="form-control" name="wave" placeholder="2025-весна (опционально)"></div>
+            <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Добавить</button></div>
+        </form>
+    </div>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Код</th><th>Роль</th><th>Волна</th><th>Создан</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+        <tr>
+            <td>{{ u.code }}</td><td>{{ u.role }}</td>
+            <td>{{ u.wave or '—' }}</td>
+            <td>{{ u.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

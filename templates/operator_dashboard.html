@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Дашборд{% endblock %}
+{% block content %}
+<h2>Дашборд</h2>
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6 class="text-muted">Всего запросов</h6>
+            <p class="display-6">{{ total_requests }}</p>
+            <p class="mb-0">новых: {{ by_status.new }}<br>
+               отвеченных: {{ by_status.responded }}<br>
+               закрытых: {{ by_status.resolved }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6 class="text-muted">Ср. время первого ответа</h6>
+            <p class="display-6">{{ avg_first_response_h if avg_first_response_h is not none else '—' }}</p>
+            <p class="mb-0">часов</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6 class="text-muted">Пользователи</h6>
+            <p class="display-6">{{ total_users }}</p>
+            <p class="mb-0">участников: {{ total_participants }}</p>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card"><div class="card-body">
+            <h6 class="text-muted">Сессии / записи</h6>
+            <p class="display-6">{{ total_sessions }}</p>
+            <p class="mb-0">записей: {{ total_regs }}, посетили: {{ total_attended }}
+                {% if attendance_rate is not none %}({{ attendance_rate }}%){% endif %}</p>
+        </div></div>
+    </div>
+    <div class="col-md-12">
+        <div class="card"><div class="card-body">
+            <h6 class="text-muted">Обратная связь</h6>
+            <p class="mb-0">отзывов: {{ total_fb }}, полезных: {{ useful_fb }}
+                {% if useful_rate is not none %}({{ useful_rate }}%){% endif %}</p>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

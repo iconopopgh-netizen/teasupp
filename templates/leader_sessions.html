@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Сессии{% endblock %}
+{% block content %}
+<h2>Сессии</h2>
+{% for s in sessions %}
+<div class="card mb-3">
+    <div class="card-header">
+        <strong>{{ s.title }}</strong> — {{ s.scheduled_at.strftime('%Y-%m-%d %H:%M') }}
+        ({{ s.type }}, {{ s.duration_min }} мин)
+    </div>
+    <div class="card-body">
+        <p class="mb-2">{{ s.description or '' }}</p>
+        <h6>Записанные участники:</h6>
+        {% set reg_list = regs[s.id] %}
+        {% if reg_list %}
+            <table class="table table-sm">
+                <thead><tr><th>Код</th><th>Записан</th><th>Посещение</th><th>Действие</th></tr></thead>
+                <tbody>
+                {% for reg in reg_list %}
+                    <tr>
+                        <td>{{ reg.user.code }}</td>
+                        <td>{{ reg.registered_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            {% if reg.attended %}<span class="badge bg-success">посетил</span>
+                            {% else %}<span class="badge bg-secondary">не отмечен</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if not reg.attended %}
+                                <form method="post" action="{{ url_for('leader_attend', registration_id=reg.id) }}">
+                                    <button class="btn btn-sm btn-outline-primary" type="submit">Отметить</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">Никто пока не записался.</p>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% if not sessions %}<p class="text-muted">Сессий нет.</p>{% endif %}
+{% endblock %}
